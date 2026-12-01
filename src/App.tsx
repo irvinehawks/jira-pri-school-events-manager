@@ -368,7 +368,7 @@ function App() {
         <div className="page-wrap">
           {error && (
             <div className="alert alert-error" role="alert">
-              <span><strong>Couldn’t load your school data.</strong> {error} Check your database connection and try again.</span>
+              <span><strong>Request failed.</strong> {error}</span>
               <button onClick={() => void loadData()} className="alert-action">Retry</button>
               <button onClick={() => setError('')} aria-label="Dismiss error" className="alert-close"><X size={16} /></button>
             </div>

@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { Pool } from 'pg'
 import { hasValidSession } from './session.js'
@@ -32,15 +33,59 @@ function stringValue(value: unknown) {
   return typeof value === 'string' ? value.trim() : ''
 }
 
-function errorResponse(res: VercelResponse, error: unknown) {
+function errorResponse(res: VercelResponse, error: unknown, resource: string, method: string) {
   const code = typeof error === 'object' && error !== null && 'code' in error
     ? String(error.code)
     : ''
-  if (['22007', '22008', '22P02', '23502', '23503', '23514'].includes(code)) {
-    return res.status(400).json({ error: 'Please check the provided values and linked staff member.' })
+  const operation = method === 'GET'
+    ? 'read'
+    : method === 'POST'
+      ? 'create'
+      : method === 'PATCH'
+        ? 'update'
+        : method === 'DELETE'
+          ? 'delete'
+          : 'process'
+
+  const inputErrors: Record<string, string> = {
+    '22007': 'A date value is invalid. Use YYYY-MM-DD.',
+    '22008': 'A date value is outside the supported range.',
+    '22P02': 'A value has the wrong format, such as an invalid staff member ID.',
+    '23502': 'A required value is missing.',
+    '23503': 'The selected staff member does not exist.',
+    '23514': 'Task status or priority is not an allowed value.',
   }
-  console.error('School API request failed:', error)
-  return res.status(500).json({ error: 'The request could not be completed. Please try again.' })
+  if (inputErrors[code]) {
+    return res.status(400).json({ error: inputErrors[code], code })
+  }
+
+  const requestId = randomUUID()
+  const message = error instanceof Error ? error.message : String(error)
+  console.error('School API request failed:', { requestId, operation, resource, code, message })
+  res.setHeader('X-Request-Id', requestId)
+
+  if (code === '42P01') {
+    return res.status(500).json({
+      error: `The database table for ${resource} is missing. Confirm database/schema.sql has been run. Reference: ${requestId}`,
+      requestId,
+    })
+  }
+  if (code === '28P01') {
+    return res.status(500).json({
+      error: `The database rejected its configured credentials. Check DATABASE_URL in Vercel. Reference: ${requestId}`,
+      requestId,
+    })
+  }
+  if (code.startsWith('08') || ['ECONNREFUSED', 'ECONNRESET', 'ENOTFOUND', 'ETIMEDOUT'].includes(code)) {
+    return res.status(503).json({
+      error: `Could not connect to the database while trying to ${operation} ${resource}. Check Render availability and DATABASE_URL. Reference: ${requestId}`,
+      requestId,
+    })
+  }
+  return res.status(500).json({
+    error: `Could not ${operation} ${resource} because of a server or database error. Check Vercel function logs. Reference: ${requestId}`,
+    requestId,
+  })
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
@@ -107,6 +152,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     res.setHeader('Allow', 'GET, POST, PATCH, DELETE')
     return res.status(405).json({ error: 'Method not allowed.' })
   } catch (error) {
-    return errorResponse(res, error)
+    return errorResponse(res, error, resource, req.method ?? 'UNKNOWN')
   }
 }
