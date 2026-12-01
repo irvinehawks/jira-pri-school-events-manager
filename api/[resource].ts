@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { Pool } from 'pg'
-import { hasValidSession } from './session'
+import { hasValidSession } from './session.js'
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 2 })
 const resources = {

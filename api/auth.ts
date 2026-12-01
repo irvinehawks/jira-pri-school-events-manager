@@ -1,6 +1,6 @@
 import { timingSafeEqual } from 'node:crypto'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { clearSessionCookie, hasValidSession, setSessionCookie } from './session'
+import { clearSessionCookie, hasValidSession, setSessionCookie } from './session.js'
 
 function matchesPassword(provided: unknown, configured: string) {
   if (typeof provided !== 'string') return false
