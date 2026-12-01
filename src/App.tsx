@@ -298,7 +298,7 @@ function App() {
         <div className="brand">
           <div className="brand-mark">J</div>
           <div>
-            <strong>Jira Primary</strong>
+            <strong>Jiba Primary</strong>
             <span>School workspace</span>
           </div>
           <button className="icon-button mobile-close" onClick={() => setMobileNavOpen(false)} aria-label="Close menu">
@@ -308,7 +308,7 @@ function App() {
         <div className="school-chip">
           <img className="school-avatar" src={schoolGroundsPhoto} alt="" />
           <div className="school-meta">
-            <strong>Jira Primary School</strong>
+            <strong>Jiba Primary School</strong>
             <span>Matebeleland, Zimbabwe</span>
           </div>
           <ChevronDown size={16} className="muted-icon" />
@@ -436,7 +436,7 @@ function App() {
           )}
 
           <footer className="page-footer">
-            <span>Jira Primary School · Matebeleland Province, Zimbabwe</span>
+            <span>Jiba Primary School · Matebeleland Province, Zimbabwe</span>
             <span>Keeping our school running, together.</span>
           </footer>
         </div>
@@ -457,9 +457,9 @@ function App() {
 function AuthScreen({ children }: { children: ReactNode }) {
   return (
     <main className="auth-screen">
-      <div className="auth-brand"><div className="brand-mark">J</div><div><strong>Jira Primary</strong><span>School workspace</span></div></div>
+      <div className="auth-brand"><div className="brand-mark">J</div><div><strong>Jiba Primary</strong><span>School workspace</span></div></div>
       {children}
-      <p className="auth-footer">Jira Primary School · Matebeleland Province, Zimbabwe</p>
+      <p className="auth-footer">Jiba Primary School · Matebeleland Province, Zimbabwe</p>
     </main>
   )
 }
@@ -790,7 +790,7 @@ function RecordModal({ form, staff, onClose, onSubmit }: {
         )}
         {form.type === 'staff' && (
           <>
-            <FormField name="full_name" label="Full name" required defaultValue={inputValue('full_name')} placeholder="e.g. Thandiwe Ndlovu" />
+            <FormField name="full_name" label="Full name" required defaultValue={inputValue('full_name')} placeholder="e.g. Maureen Mfuni" />
             <FormField name="role" label="Role" required defaultValue={inputValue('role')} placeholder="e.g. Grade 5 teacher" />
             <div className="form-grid"><FormField name="email" label="Email address" type="email" defaultValue={inputValue('email')} placeholder="name@school.org" /><FormField name="phone" label="Phone number" type="tel" defaultValue={inputValue('phone')} placeholder="+263 ..." /></div>
           </>
