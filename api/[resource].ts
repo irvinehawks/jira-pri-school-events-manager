@@ -3,7 +3,11 @@ import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { Pool } from 'pg'
 import { hasValidSession } from './session.js'
 
-const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 2 })
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: { rejectUnauthorized: true },
+  max: 2,
+})
 const resources = {
   events: {
     table: 'school_events',
@@ -37,6 +41,7 @@ function errorResponse(res: VercelResponse, error: unknown, resource: string, me
   const code = typeof error === 'object' && error !== null && 'code' in error
     ? String(error.code)
     : ''
+  const message = error instanceof Error ? error.message : String(error)
   const operation = method === 'GET'
     ? 'read'
     : method === 'POST'
@@ -60,10 +65,15 @@ function errorResponse(res: VercelResponse, error: unknown, resource: string, me
   }
 
   const requestId = randomUUID()
-  const message = error instanceof Error ? error.message : String(error)
   console.error('School API request failed:', { requestId, operation, resource, code, message })
   res.setHeader('X-Request-Id', requestId)
 
+  if (code === '28000') {
+    return res.status(500).json({
+      error: `The database rejected the connection settings. Confirm TLS is enabled and DATABASE_URL uses the correct Render connection details. Reference: ${requestId}`,
+      requestId,
+    })
+  }
   if (code === '42P01') {
     return res.status(500).json({
       error: `The database table for ${resource} is missing. Confirm database/schema.sql has been run. Reference: ${requestId}`,
