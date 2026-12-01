@@ -37,7 +37,7 @@ button { cursor: pointer; }
 .brand strong { font: 800 14px 'Manrope', sans-serif; letter-spacing: -.3px; }
 .brand span { margin-top: 2px; color: #9ba1a9; font-size: 11px; }
 .school-chip { margin: 31px 0 28px; padding: 11px 9px; display: flex; align-items: center; gap: 10px; background: #f7f8f7; border: 1px solid #f1f2f1; border-radius: 10px; }
-.school-avatar { width: 34px; height: 34px; border-radius: 9px; background: #e6f0dc; display: grid; place-items: center; color: #557a45; font-size: 11px; font-weight: 700; }
+.school-avatar { width: 34px; height: 34px; flex: 0 0 34px; border-radius: 9px; background: #e6f0dc; object-fit: cover; }
 .school-meta { min-width: 0; flex: 1; }
 .school-meta strong { overflow: hidden; color: #3a4046; font-size: 11px; font-weight: 700; white-space: nowrap; text-overflow: ellipsis; }
 .school-meta span { margin-top: 4px; color: #989fa5; font-size: 10px; }
@@ -103,21 +103,8 @@ h1, h2, h3, p { margin-top: 0; }
 .button-light { min-height: 31px; padding: 0 11px; color: #226e5a; border: 0; background: #f8fbf8; font-size: 9px; }
 .button-light:hover { background: #e7f2eb; }
 .banner-art { position: absolute; inset: 0 0 0 49%; overflow: hidden; }
-.art-sun { position: absolute; right: 26%; top: 24px; width: 51px; height: 51px; border-radius: 50%; background: #e7c977; box-shadow: 0 0 0 11px #e7c9771c; }
-.art-hill { position: absolute; bottom: -82px; height: 170px; width: 106%; border-radius: 50% 50% 0 0; }
-.art-hill-back { right: -12%; background: #438d70; transform: rotate(-6deg); }
-.art-hill-front { left: -9%; bottom: -112px; background: #1c705e; transform: rotate(4deg); }
-.art-school { z-index: 1; position: absolute; right: 21%; bottom: 35px; width: 128px; height: 91px; }
-.school-roof { width: 140px; height: 45px; position: absolute; top: 0; left: -6px; background: #e9c77d; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-.school-building { position: absolute; bottom: 4px; left: 12px; width: 104px; height: 57px; display: flex; justify-content: center; align-items: flex-end; gap: 11px; background: #f7f1df; }
-.school-window { width: 16px; height: 20px; margin-bottom: 14px; background: #86b0a0; border: 3px solid #e4d8bc; }
-.school-door { width: 20px; height: 33px; background: #9a7757; border-radius: 9px 9px 0 0; }
-.school-base { position: absolute; bottom: 0; left: 5px; width: 118px; height: 5px; border-radius: 50%; background: #e2c47d; }
-.art-tree { z-index: 1; position: absolute; bottom: 46px; width: 32px; height: 52px; }
-.art-tree i { position: absolute; bottom: 0; left: 14px; width: 5px; height: 24px; background: #735d42; }
-.art-tree b { position: absolute; top: 0; left: 1px; width: 29px; height: 34px; border-radius: 50% 50% 43% 43%; background: #e8c67b; }
-.tree-one { left: 18%; transform: scale(.8); }.tree-two { right: 10%; transform: scale(1.05); }
-.tree-two b { background: #b7c88c; }.art-star { position: absolute; z-index: 2; color: #f5df9e; font-size: 14px; }.star-one { top: 50px; left: 35%; }.star-two { top: 26px; right: 13%; font-size: 10px; }
+.banner-art::before { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, #287e6b 0%, #287e6b8c 23%, #173c3026 100%); }
+.banner-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 62%; }
 .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; margin-top: 16px; }
 .stat-card { min-width: 0; padding: 15px 16px 12px; border: 1px solid #ebedef; border-radius: 10px; background: #fff; }
 .stat-top { display: flex; align-items: center; justify-content: space-between; color: #777f88; font-size: 10px; font-weight: 500; }
@@ -314,8 +301,7 @@ h1, h2, h3, p { margin-top: 0; }
   .heading-actions { align-self: flex-end; }
   .heading-actions .button { min-height: 34px; padding: 0 10px; font-size: 9px; white-space: nowrap; }
   .welcome-banner { min-height: 190px; padding: 21px; }
-  .banner-art { left: 51%; opacity: .8; }
-  .art-school { right: 20%; transform: scale(.85); transform-origin: bottom right; }
+  .banner-art { left: 51%; }
   .welcome-copy h2 { font-size: 21px; }
   .welcome-copy p { max-width: 210px; font-size: 9px; line-height: 1.4; }
   .dashboard-grid { grid-template-columns: 1fr; }
@@ -349,9 +335,7 @@ h1, h2, h3, p { margin-top: 0; }
   .welcome-banner { min-height: 178px; padding: 17px; }
   .welcome-copy h2 { font-size: 19px; }
   .welcome-copy p { max-width: 170px; }
-  .banner-art { left: 57%; opacity: .65; }
-  .art-school { right: 10%; transform: scale(.7); }
-  .art-sun { right: 17%; width: 40px; height: 40px; }
+  .banner-art { left: 57%; }
   .upcoming-panel, .task-panel { padding: 14px 12px 0; }
   .panel-bottom-note { margin-right: -12px; margin-left: -12px; padding-left: 12px; }
   .event-details small { max-width: 210px; overflow: hidden; }

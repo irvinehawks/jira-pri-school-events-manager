@@ -20,6 +20,8 @@ import {
   Users,
   X,
 } from 'lucide-react'
+import schoolAssemblyPhoto from './assets/WhatsApp Image 2026-12-01 at 14.10.17.jpeg'
+import schoolGroundsPhoto from './assets/WhatsApp Image 2026-12-01 at 14.10.15 (1).jpeg'
 import './App.css'
 
 type Section = 'overview' | 'events' | 'tasks' | 'staff'
@@ -304,7 +306,7 @@ function App() {
           </button>
         </div>
         <div className="school-chip">
-          <div className="school-avatar">JP</div>
+          <img className="school-avatar" src={schoolGroundsPhoto} alt="" />
           <div className="school-meta">
             <strong>Jira Primary School</strong>
             <span>Matebeleland, Zimbabwe</span>
@@ -521,19 +523,7 @@ function Overview({
           <button className="button button-light" onClick={() => onNavigate('tasks')}>See team tasks <ArrowUpRight size={16} /></button>
         </div>
         <div className="banner-art" aria-hidden="true">
-          <div className="art-sun" />
-          <div className="art-hill art-hill-back" />
-          <div className="art-hill art-hill-front" />
-          <div className="art-school">
-            <div className="school-roof" />
-            <div className="school-building">
-              <div className="school-window" /><div className="school-door" /><div className="school-window" />
-            </div>
-            <div className="school-base" />
-          </div>
-          <div className="art-tree tree-one"><i /><b /></div>
-          <div className="art-tree tree-two"><i /><b /></div>
-          <span className="art-star star-one">✦</span><span className="art-star star-two">✦</span>
+          <img src={schoolAssemblyPhoto} alt="" />
         </div>
       </section>
 
